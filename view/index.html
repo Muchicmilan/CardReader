@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Reader Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-gray-100 font-sans">
+<nav class="bg-indigo-600 text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4">
+        <div class="flex justify-between items-center h-16">
+            <span class="text-xl font-bold">RFID Control Panel</span>
+            <div class="space-x-4">
+                <button onclick="showSection('users')" class="hover:text-indigo-200">Users</button>
+                <button onclick="showSection('readings')" class="hover:text-indigo-200">Readings</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main class="max-w-6xl mx-auto mt-8 p-4">
+    <!-- Users Section -->
+    <section id="users-section" class="hidden">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-semibold text-gray-800">User Management</h2>
+            <button onclick="openUserModal()" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">+ Add User</button>
+        </div>
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+            <table class="min-w-full">
+                <thead class="bg-gray-50">
+                <tr>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Name</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Keycode</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Actions</th>
+                </tr>
+                </thead>
+                <tbody id="user-table-body" class="divide-y divide-gray-200"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Readings Section -->
+    <section id="readings-section" class="hidden">
+        <div class="flex justify-between items-center mb-6">
+            <div class="flex items-center space-x-3">
+                <h2 class="text-2xl font-semibold text-gray-800">Access Logs</h2>
+                <!-- Indikator za auto-refresh -->
+                <span id="refresh-indicator" class="flex items-center text-xs font-medium text-green-600 bg-green-100 px-2 py-1 rounded-full animate-pulse">
+                <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+                Live
+            </span>
+            </div>
+            <button onclick="loadReadings()" class="text-sm text-indigo-600 hover:text-indigo-800 font-medium">Refresh Now</button>
+        </div>
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+            <table class="min-w-full">
+                <thead class="bg-gray-50">
+                <tr>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Time</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Keycode</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Device (MAC)</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Result</th>
+                </tr>
+                </thead>
+                <tbody id="readings-table-body" class="divide-y divide-gray-200"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<!-- Modal for Adding User -->
+<div id="user-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center">
+    <div class="bg-white p-8 rounded-lg w-96">
+        <h3 class="text-xl font-bold mb-4">Add New User</h3>
+        <input type="text" id="new-user-name" placeholder="Full Name" class="w-full border p-2 mb-3 rounded">
+        <input type="text" id="new-user-keycode" placeholder="Keycode (8 chars)" maxlength="8" class="w-full border p-2 mb-4 rounded">
+        <div class="flex justify-end space-x-2">
+            <button onclick="closeUserModal()" class="px-4 py-2 text-gray-600">Cancel</button>
+            <button onclick="submitUser()" class="px-4 py-2 bg-indigo-600 text-white rounded">Save</button>
+        </div>
+    </div>
+</div>
+
+<script src="/static/js/api.js"></script>
+<script src="/static/js/users.js"></script>
+<script src="/static/js/readings.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
