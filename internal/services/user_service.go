@@ -1,7 +1,7 @@
 package services
 
 import (
-	"CardReaderBackend/models"
+	"CardReaderBackend/internal/models"
 	"database/sql"
 	"fmt"
 )
@@ -9,6 +9,16 @@ import (
 type UserService struct {
 	DB *sql.DB
 }
+
+type UserServiceInterface interface {
+	CreateUser(keycode string, name string) error
+	GetUsers() ([]*models.User, error)
+	DeleteUser(keycode string) error
+	ActivateUser(keycode string) error
+	DeactivateUser(keycode string) error
+}
+
+var _ UserServiceInterface = (*UserService)(nil)
 
 func (s *UserService) CreateUser(keycode string, name string) error {
 	if len(keycode) != 8 {

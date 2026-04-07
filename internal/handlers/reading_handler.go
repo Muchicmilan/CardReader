@@ -1,7 +1,7 @@
 package handlers
 
 import (
-	"CardReaderBackend/services"
+	"CardReaderBackend/internal/services"
 	"net/http"
 	"strconv"
 
@@ -41,7 +41,7 @@ func (rh *ReadingHandler) GetReadings(c *gin.Context) {
 
 	readings, err := rh.Service.GetReadings(limit, offset)
 	if err != nil {
-		c.JSON(500, gin.H{"error": err.Error()})
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
 	c.JSON(http.StatusOK, gin.H{"readings": readings})

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$PROJECT_DIR$/.idea/queries/Query.sql" value="608cf6d0-cf74-4658-a150-cd542023d9a7" />
+    <file url="file://$PROJECT_DIR$/internal/services/reading_service.go" value="608cf6d0-cf74-4658-a150-cd542023d9a7" />
+  </component>
+</project>

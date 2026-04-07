@@ -7,6 +7,14 @@ type NotificationService struct {
 	mu      sync.Mutex
 }
 
+type NotificationServiceInterface interface {
+	Register() chan bool
+	Unregister(ch chan bool)
+	Notify()
+}
+
+var _ NotificationServiceInterface = (*NotificationService)(nil)
+
 func (ns *NotificationService) Register() chan bool {
 	ns.mu.Lock()
 	defer ns.mu.Unlock()

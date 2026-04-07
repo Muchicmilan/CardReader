@@ -1,7 +1,7 @@
 package services
 
 import (
-	"CardReaderBackend/models"
+	"CardReaderBackend/internal/models"
 	"database/sql"
 	"fmt"
 	"log"
@@ -10,6 +10,14 @@ import (
 type ReadingService struct {
 	DB *sql.DB
 }
+
+type ReadingServiceInterface interface {
+	CreateReadings(keycode string, mac string, succeeded bool) error
+	ValidateKeycode(keycode string) bool
+	GetReadings(limit, offset int) ([]*models.Reading, error)
+}
+
+var _ ReadingServiceInterface = (*ReadingService)(nil)
 
 func (rs *ReadingService) CreateReadings(keycode string, mac string, succeeded bool) error {
 	if len(keycode) != 8 {

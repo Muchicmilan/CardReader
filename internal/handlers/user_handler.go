@@ -1,14 +1,14 @@
 package handlers
 
 import (
-	"CardReaderBackend/services"
+	"CardReaderBackend/internal/services"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
 )
 
 type UserHandler struct {
-	Service *services.UserService
+	Service services.UserServiceInterface
 }
 
 func (uh *UserHandler) CreateUser(c *gin.Context) {
@@ -44,7 +44,8 @@ func (uh *UserHandler) DeactivateUser(c *gin.Context) {
 
 	err := uh.Service.DeactivateUser(keycode)
 	if err != nil {
-		c.JSON(404, gin.H{"error": err.Error()})
+		c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
+		return
 	}
 	c.JSON(http.StatusOK, gin.H{"message": "User deactivated"})
 }
@@ -53,7 +54,8 @@ func (uh *UserHandler) DeleteUser(c *gin.Context) {
 	keycode := c.Param("keycode")
 	err := uh.Service.DeleteUser(keycode)
 	if err != nil {
-		c.JSON(404, gin.H{"error": err.Error()})
+		c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
+		return
 	}
 	c.JSON(http.StatusOK, gin.H{"message": "User deleted"})
 }
@@ -62,7 +64,8 @@ func (uh *UserHandler) ActivateUser(c *gin.Context) {
 	keycode := c.Param("keycode")
 	err := uh.Service.ActivateUser(keycode)
 	if err != nil {
-		c.JSON(404, gin.H{"error": err.Error()})
+		c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
+		return
 	}
 	c.JSON(http.StatusOK, gin.H{"message": "User activated"})
 }
